@@ -1,0 +1,2725 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_39e20ef1eedd5db664d383adfec64a80 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.5/d3.min.js"></script>
+</head>
+<body>
+    
+    
+<div style="position: fixed; top: 12px; left: 55px; z-index: 9999; background: white;
+            padding: 10px 14px; border: 1px solid #ccc; border-radius: 6px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15); font-family: Arial, sans-serif;">
+    <div style="font-size: 15px; font-weight: bold; color: #111;">
+        North &amp; East hold the largest untapped markets: Patna, Kanpur, and Varanasi lead expansion
+    </div>
+    <div style="font-size: 12px; color: #555; margin-top: 3px;">
+        Circle area = Total households | Fill color = Penetration % (light = underserved) | Orange border = Top 3 picks
+    </div>
+</div>
+    
+            <div class="folium-map" id="map_39e20ef1eedd5db664d383adfec64a80" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_39e20ef1eedd5db664d383adfec64a80 = L.map(
+                "map_39e20ef1eedd5db664d383adfec64a80",
+                {
+                    center: [22.5, 79.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 5,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_16a5c48fb77d45dde80b5a9cecdc324a = L.tileLayer(
+                "https://https://cartocdn.com{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "CartoDB",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_16a5c48fb77d45dde80b5a9cecdc324a.addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            var circle_marker_1208686cbc8f11edd1f2d7524dabf03b = L.circleMarker(
+                [23.8291, 91.2491],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#f7fbffff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 4.012137834122851,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_1208686cbc8f11edd1f2d7524dabf03b.bindTooltip(
+                `<div>
+                     <b>Agartala, Tripura</b> (Northeast)<br>Households: <b>38.1k</b> (1 territories)<br>Active Customers: <b>0</b><br>Penetration: <b>0.00%</b><br>Search Demand: <b>58.0</b> | Competitors: <b>4.0</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0bafa752aa12ae4d01dd8954f5344454 = L.circleMarker(
+                [27.176949999999998, 78.01335],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#f7fbffff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 9.13244217063541,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_0bafa752aa12ae4d01dd8954f5344454.bindTooltip(
+                `<div>
+                     <b>Agra, Uttar Pradesh</b> (North)<br>Households: <b>197.4k</b> (2 territories)<br>Active Customers: <b>0</b><br>Penetration: <b>0.00%</b><br>Search Demand: <b>72.5</b> | Competitors: <b>1.5</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_69451372c6b2dbaf5d14ba7609157845 = L.circleMarker(
+                [22.987433333333332, 72.57991666666666],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#1a60a2ff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 26.488596603066764,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_69451372c6b2dbaf5d14ba7609157845.bindTooltip(
+                `<div>
+                     <b>Ahmedabad, Gujarat</b> (West)<br>Households: <b>1,660.7k</b> (6 territories)<br>Active Customers: <b>5,132</b><br>Penetration: <b>0.31%</b><br>Search Demand: <b>76.8</b> | Competitors: <b>7.2</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bb9112b31d0a51a767e8622585430c35 = L.circleMarker(
+                [26.4319, 74.6568],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#f7fbffff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 4,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_bb9112b31d0a51a767e8622585430c35.bindTooltip(
+                `<div>
+                     <b>Ajmer, Rajasthan</b> (North)<br>Households: <b>32.6k</b> (1 territories)<br>Active Customers: <b>0</b><br>Penetration: <b>0.00%</b><br>Search Demand: <b>64.0</b> | Competitors: <b>0.0</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3cb96c85065d75c6093f16d4d7e87065 = L.circleMarker(
+                [31.646700000000003, 74.85],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#4a93c8ff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 8.439994075827306,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_3cb96c85065d75c6093f16d4d7e87065.bindTooltip(
+                `<div>
+                     <b>Amritsar, Punjab</b> (North)<br>Households: <b>168.6k</b> (2 territories)<br>Active Customers: <b>391</b><br>Penetration: <b>0.23%</b><br>Search Demand: <b>75.5</b> | Competitors: <b>2.5</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3e88f70830fba7fe0f5b5b4f94481a69 = L.circleMarker(
+                [28.39, 79.4833],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#f7fbffff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 9.486437687562177,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_3e88f70830fba7fe0f5b5b4f94481a69.bindTooltip(
+                `<div>
+                     <b>Bareilly, Uttar Pradesh</b> (North)<br>Households: <b>213.0k</b> (2 territories)<br>Active Customers: <b>0</b><br>Penetration: <b>0.00%</b><br>Search Demand: <b>55.0</b> | Competitors: <b>3.0</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_61f13eb95a4a30488db3b6ec4631aa7f = L.circleMarker(
+                [15.8572, 74.46449999999999],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#f7fbffff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 7.328011326410461,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_61f13eb95a4a30488db3b6ec4631aa7f.bindTooltip(
+                `<div>
+                     <b>Belagavi, Karnataka</b> (South)<br>Households: <b>127.1k</b> (2 territories)<br>Active Customers: <b>0</b><br>Penetration: <b>0.00%</b><br>Search Demand: <b>68.0</b> | Competitors: <b>4.0</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_31629cb534fe249b37a843bad2ff4bc1 = L.circleMarker(
+                [12.990699999999999, 77.57528333333333],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#134e8eff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 27.12066094327349,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_31629cb534fe249b37a843bad2ff4bc1.bindTooltip(
+                `<div>
+                     <b>Bengaluru, Karnataka</b> (South)<br>Households: <b>1,740.9k</b> (6 territories)<br>Active Customers: <b>5,845</b><br>Penetration: <b>0.34%</b><br>Search Demand: <b>87.0</b> | Competitors: <b>5.3</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1ba632520c3efc5c5979339962bad9be = L.circleMarker(
+                [21.8063, 72.1137],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#f7fbffff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 4.920289625621646,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_1ba632520c3efc5c5979339962bad9be.bindTooltip(
+                `<div>
+                     <b>Bhavnagar, Gujarat</b> (West)<br>Households: <b>57.3k</b> (1 territories)<br>Active Customers: <b>0</b><br>Penetration: <b>0.00%</b><br>Search Demand: <b>86.0</b> | Competitors: <b>3.0</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d2eb1eac1718b49e461b614b2cccd6d8 = L.circleMarker(
+                [23.223775, 77.3944],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#175798ff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 16.89874995376877,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_d2eb1eac1718b49e461b614b2cccd6d8.bindTooltip(
+                `<div>
+                     <b>Bhopal, Madhya Pradesh</b> (Central)<br>Households: <b>675.9k</b> (4 territories)<br>Active Customers: <b>2,180</b><br>Penetration: <b>0.32%</b><br>Search Demand: <b>82.0</b> | Competitors: <b>2.5</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_22989e09c2578c62fd53f09c63a7a015 = L.circleMarker(
+                [20.3262, 85.81055],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#7eb8dcff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 8.97141293219747,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_22989e09c2578c62fd53f09c63a7a015.bindTooltip(
+                `<div>
+                     <b>Bhubaneswar, Odisha</b> (East)<br>Households: <b>190.5k</b> (2 territories)<br>Active Customers: <b>324</b><br>Penetration: <b>0.17%</b><br>Search Demand: <b>85.0</b> | Competitors: <b>2.5</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9feb39082c669bd225d4055ddd93169d = L.circleMarker(
+                [30.7295, 76.76124999999999],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#1f6eb2ff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 17.78317322639579,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_9feb39082c669bd225d4055ddd93169d.bindTooltip(
+                `<div>
+                     <b>Chandigarh, Chandigarh</b> (North)<br>Households: <b>748.5k</b> (4 territories)<br>Active Customers: <b>2,166</b><br>Penetration: <b>0.29%</b><br>Search Demand: <b>81.8</b> | Competitors: <b>3.5</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_934f2279de03f3ba7eec6f2e2015262d = L.circleMarker(
+                [13.078800000000001, 80.25573333333334],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#185a9cff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 28.02397188123054,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_934f2279de03f3ba7eec6f2e2015262d.bindTooltip(
+                `<div>
+                     <b>Chennai, Tamil Nadu</b> (South)<br>Households: <b>1,858.8k</b> (6 territories)<br>Active Customers: <b>5,906</b><br>Penetration: <b>0.32%</b><br>Search Demand: <b>88.7</b> | Competitors: <b>5.8</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a9de46afec7644e482ac56cdd638eb1b = L.circleMarker(
+                [10.9803, 76.9671],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#175798ff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 15.953494914908145,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_a9de46afec7644e482ac56cdd638eb1b.bindTooltip(
+                `<div>
+                     <b>Coimbatore, Tamil Nadu</b> (South)<br>Households: <b>602.4k</b> (4 territories)<br>Active Customers: <b>1,945</b><br>Penetration: <b>0.32%</b><br>Search Demand: <b>72.2</b> | Competitors: <b>3.5</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8fbfe2eb3cc2dc56b8b7ef7496d20391 = L.circleMarker(
+                [20.44375, 85.91585],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#f7fbffff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 8.715818951768101,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_8fbfe2eb3cc2dc56b8b7ef7496d20391.bindTooltip(
+                `<div>
+                     <b>Cuttack, Odisha</b> (East)<br>Households: <b>179.8k</b> (2 territories)<br>Active Customers: <b>0</b><br>Penetration: <b>0.00%</b><br>Search Demand: <b>72.0</b> | Competitors: <b>3.0</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_31e5d5a38b15a01240d1a8367d563695 = L.circleMarker(
+                [30.347949999999997, 78.03415],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#a0c9e5ff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 9.408174636984583,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_31e5d5a38b15a01240d1a8367d563695.bindTooltip(
+                `<div>
+                     <b>Dehradun, Uttarakhand</b> (North)<br>Households: <b>209.5k</b> (2 territories)<br>Active Customers: <b>282</b><br>Penetration: <b>0.13%</b><br>Search Demand: <b>91.0</b> | Competitors: <b>3.0</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fadfeee939c41f65662443be7917720d = L.circleMarker(
+                [28.710316666666667, 77.10836666666667],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#145190ff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 26.798610038582225,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_fadfeee939c41f65662443be7917720d.bindTooltip(
+                `<div>
+                     <b>Delhi, Delhi</b> (North)<br>Households: <b>1,699.8k</b> (6 territories)<br>Active Customers: <b>5,645</b><br>Penetration: <b>0.33%</b><br>Search Demand: <b>84.3</b> | Competitors: <b>6.5</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_458f399fd197795e83bfbb568fd8c559 = L.circleMarker(
+                [23.80225, 86.3896],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#f7fbffff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 8.788230766200897,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_458f399fd197795e83bfbb568fd8c559.bindTooltip(
+                `<div>
+                     <b>Dhanbad, Jharkhand</b> (East)<br>Households: <b>182.8k</b> (2 territories)<br>Active Customers: <b>0</b><br>Penetration: <b>0.00%</b><br>Search Demand: <b>66.5</b> | Competitors: <b>2.5</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_06b4ca3136a2639e3e7951782d44e485 = L.circleMarker(
+                [28.4277, 77.30715000000001],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#1e6baeff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 8.219352164252363,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_06b4ca3136a2639e3e7951782d44e485.bindTooltip(
+                `<div>
+                     <b>Faridabad, Haryana</b> (North)<br>Households: <b>159.9k</b> (2 territories)<br>Active Customers: <b>470</b><br>Penetration: <b>0.29%</b><br>Search Demand: <b>73.5</b> | Competitors: <b>2.5</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8cce605fc2396c45e15c0f145ae2f8cf = L.circleMarker(
+                [27.3696, 88.5698],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#f7fbffff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 4.451432353748623,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_8cce605fc2396c45e15c0f145ae2f8cf.bindTooltip(
+                `<div>
+                     <b>Gangtok, Sikkim</b> (Northeast)<br>Households: <b>46.9k</b> (1 territories)<br>Active Customers: <b>0</b><br>Penetration: <b>0.00%</b><br>Search Demand: <b>51.0</b> | Competitors: <b>1.0</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6e7675d5a15338091273cef29165c107 = L.circleMarker(
+                [28.674125, 77.438075],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#165595ff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 16.20573972393732,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_6e7675d5a15338091273cef29165c107.bindTooltip(
+                `<div>
+                     <b>Ghaziabad, Uttar Pradesh</b> (North)<br>Households: <b>621.6k</b> (4 territories)<br>Active Customers: <b>2,026</b><br>Penetration: <b>0.33%</b><br>Search Demand: <b>88.2</b> | Competitors: <b>4.0</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_eaf461d8e71f326d902ca414720f7157 = L.circleMarker(
+                [28.452375, 77.0134],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#307dbcff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 16.038017333822783,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_eaf461d8e71f326d902ca414720f7157.bindTooltip(
+                `<div>
+                     <b>Gurugram, Haryana</b> (North)<br>Households: <b>608.8k</b> (4 territories)<br>Active Customers: <b>1,618</b><br>Penetration: <b>0.27%</b><br>Search Demand: <b>94.2</b> | Competitors: <b>3.8</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c6929907ba0c7eb50bfffc99ab28362b = L.circleMarker(
+                [26.163075, 91.718125],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#1f6db1ff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 16.493870073454563,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_c6929907ba0c7eb50bfffc99ab28362b.bindTooltip(
+                `<div>
+                     <b>Guwahati, Assam</b> (Northeast)<br>Households: <b>643.9k</b> (4 territories)<br>Active Customers: <b>1,870</b><br>Penetration: <b>0.29%</b><br>Search Demand: <b>90.5</b> | Competitors: <b>1.8</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bc433d0d8763b4f00965e21b448c4e3e = L.circleMarker(
+                [26.2169, 78.1703],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#f7fbffff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 8.754513121813229,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_bc433d0d8763b4f00965e21b448c4e3e.bindTooltip(
+                `<div>
+                     <b>Gwalior, Madhya Pradesh</b> (Central)<br>Households: <b>181.4k</b> (2 territories)<br>Active Customers: <b>0</b><br>Penetration: <b>0.00%</b><br>Search Demand: <b>74.0</b> | Competitors: <b>3.0</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_eeb2aebcac3da2dec703357af308e93b = L.circleMarker(
+                [15.3378, 75.11064999999999],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#f7fbffff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 7.2555840564354295,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_eeb2aebcac3da2dec703357af308e93b.bindTooltip(
+                `<div>
+                     <b>Hubballi, Karnataka</b> (South)<br>Households: <b>124.6k</b> (2 territories)<br>Active Customers: <b>0</b><br>Penetration: <b>0.00%</b><br>Search Demand: <b>86.0</b> | Competitors: <b>2.5</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4680593fe057f1f34c7a886d799b5d38 = L.circleMarker(
+                [17.388497222222224, 78.48798055555555],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#114987ff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 24.32164159755669,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_4680593fe057f1f34c7a886d799b5d38.bindTooltip(
+                `<div>
+                     <b>Hyderabad, Telangana</b> (South)<br>Households: <b>1,400.1k</b> (6 territories)<br>Active Customers: <b>4,813</b><br>Penetration: <b>0.34%</b><br>Search Demand: <b>89.5</b> | Competitors: <b>6.7</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_04205f6c63d3900605fb444bbb2bdd74 = L.circleMarker(
+                [24.8677, 93.989],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#f7fbffff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 4.911695226701267,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_04205f6c63d3900605fb444bbb2bdd74.bindTooltip(
+                `<div>
+                     <b>Imphal, Manipur</b> (Northeast)<br>Households: <b>57.1k</b> (1 territories)<br>Active Customers: <b>0</b><br>Penetration: <b>0.00%</b><br>Search Demand: <b>66.0</b> | Competitors: <b>5.0</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9b125a034b3e797de3a20ba0076a5b3c = L.circleMarker(
+                [22.701549999999997, 75.840225],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#2575b7ff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 16.883742179978942,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_9b125a034b3e797de3a20ba0076a5b3c.bindTooltip(
+                `<div>
+                     <b>Indore, Madhya Pradesh</b> (Central)<br>Households: <b>674.7k</b> (4 territories)<br>Active Customers: <b>1,883</b><br>Penetration: <b>0.28%</b><br>Search Demand: <b>78.0</b> | Competitors: <b>4.2</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3a88d911e7050ad8620e27e609294064 = L.circleMarker(
+                [23.1436, 80.0267],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#f7fbffff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 8.01110167205485,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_3a88d911e7050ad8620e27e609294064.bindTooltip(
+                `<div>
+                     <b>Jabalpur, Madhya Pradesh</b> (Central)<br>Households: <b>151.9k</b> (2 territories)<br>Active Customers: <b>0</b><br>Penetration: <b>0.00%</b><br>Search Demand: <b>74.0</b> | Competitors: <b>3.0</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ab7512878c2adf89fd853d3d243818c1 = L.circleMarker(
+                [26.881025, 75.813175],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#0f4280ff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 18.73195798628643,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_ab7512878c2adf89fd853d3d243818c1.bindTooltip(
+                `<div>
+                     <b>Jaipur, Rajasthan</b> (North)<br>Households: <b>830.5k</b> (4 territories)<br>Active Customers: <b>2,935</b><br>Penetration: <b>0.35%</b><br>Search Demand: <b>78.2</b> | Competitors: <b>4.8</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e347ad0363b532e7452fff5984f7c2d6 = L.circleMarker(
+                [31.3276, 75.5937],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#f7fbffff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 7.920937444520062,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_e347ad0363b532e7452fff5984f7c2d6.bindTooltip(
+                `<div>
+                     <b>Jalandhar, Punjab</b> (North)<br>Households: <b>148.5k</b> (2 territories)<br>Active Customers: <b>0</b><br>Penetration: <b>0.00%</b><br>Search Demand: <b>85.5</b> | Competitors: <b>2.0</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e5d4c276252bdc3530998a8d289f853c = L.circleMarker(
+                [32.7119, 74.878],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#f7fbffff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 9.001972006177313,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_e5d4c276252bdc3530998a8d289f853c.bindTooltip(
+                `<div>
+                     <b>Jammu, Jammu and Kashmir</b> (North)<br>Households: <b>191.8k</b> (2 territories)<br>Active Customers: <b>0</b><br>Penetration: <b>0.00%</b><br>Search Demand: <b>73.5</b> | Competitors: <b>2.0</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7ad5b269ba250f24b95a9b26bc1721d4 = L.circleMarker(
+                [22.78785, 86.1926],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#f7fbffff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 6.798639569796299,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_7ad5b269ba250f24b95a9b26bc1721d4.bindTooltip(
+                `<div>
+                     <b>Jamshedpur, Jharkhand</b> (East)<br>Households: <b>109.4k</b> (2 territories)<br>Active Customers: <b>0</b><br>Penetration: <b>0.00%</b><br>Search Demand: <b>77.0</b> | Competitors: <b>2.0</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0466d7bd2fcd68b55bcc31e8e11d7cb3 = L.circleMarker(
+                [26.226950000000002, 73.01425],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#f7fbffff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 7.71284642657949,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_0466d7bd2fcd68b55bcc31e8e11d7cb3.bindTooltip(
+                `<div>
+                     <b>Jodhpur, Rajasthan</b> (North)<br>Households: <b>140.8k</b> (2 territories)<br>Active Customers: <b>0</b><br>Penetration: <b>0.00%</b><br>Search Demand: <b>71.5</b> | Competitors: <b>2.5</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_27d4791da07561ca97a33fec0ca90a58 = L.circleMarker(
+                [26.438975, 80.36385],
+                {
+  "stroke": true,
+  "color": "#d95f02",
+  "weight": 2.5,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#f7fbffff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 15.594582392613148,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_27d4791da07561ca97a33fec0ca90a58.bindTooltip(
+                `<div>
+                     <b>Kanpur, Uttar Pradesh</b> (North)<br>Households: <b>575.6k</b> (4 territories)<br>Active Customers: <b>0</b><br>Penetration: <b>0.00%</b><br>Search Demand: <b>79.8</b> | Competitors: <b>4.0</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ad7fa7d1c03dbde87628b8bf8bbb6180 = L.circleMarker(
+                [9.92275, 76.288725],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#4f97caff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 16.664610706524172,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_ad7fa7d1c03dbde87628b8bf8bbb6180.bindTooltip(
+                `<div>
+                     <b>Kochi, Kerala</b> (South)<br>Households: <b>657.3k</b> (4 territories)<br>Active Customers: <b>1,483</b><br>Penetration: <b>0.23%</b><br>Search Demand: <b>70.2</b> | Competitors: <b>4.2</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fe656e924fe3417e1d9a39f7b9d2215c = L.circleMarker(
+                [16.73885, 74.28370000000001],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#a6cbe6ff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 9.215340471192587,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_fe656e924fe3417e1d9a39f7b9d2215c.bindTooltip(
+                `<div>
+                     <b>Kolhapur, Maharashtra</b> (West)<br>Households: <b>201.0k</b> (2 territories)<br>Active Customers: <b>259</b><br>Penetration: <b>0.13%</b><br>Search Demand: <b>63.5</b> | Competitors: <b>3.5</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9c529d7135e8ea2b9f37785b4c5e9904 = L.circleMarker(
+                [22.56686666666667, 88.3546],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#3380beff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 26.145032989078445,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_9c529d7135e8ea2b9f37785b4c5e9904.bindTooltip(
+                `<div>
+                     <b>Kolkata, West Bengal</b> (East)<br>Households: <b>1,617.9k</b> (6 territories)<br>Active Customers: <b>4,223</b><br>Penetration: <b>0.26%</b><br>Search Demand: <b>88.2</b> | Competitors: <b>6.3</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e440fe17ba2d601da6666838be911f95 = L.circleMarker(
+                [25.21415, 75.8728],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#f7fbffff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 9.326990404197916,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_e440fe17ba2d601da6666838be911f95.bindTooltip(
+                `<div>
+                     <b>Kota, Rajasthan</b> (North)<br>Households: <b>205.9k</b> (2 territories)<br>Active Customers: <b>0</b><br>Penetration: <b>0.00%</b><br>Search Demand: <b>68.5</b> | Competitors: <b>4.0</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e86948b26d4fe1ebc9894d1641aef95b = L.circleMarker(
+                [11.25325, 75.78865],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#7fb8dcff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 8.201341353705502,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_e86948b26d4fe1ebc9894d1641aef95b.bindTooltip(
+                `<div>
+                     <b>Kozhikode, Kerala</b> (South)<br>Households: <b>159.2k</b> (2 territories)<br>Active Customers: <b>269</b><br>Penetration: <b>0.17%</b><br>Search Demand: <b>52.0</b> | Competitors: <b>2.0</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_af0bb67a4ddc01cc493251c51a91afcd = L.circleMarker(
+                [26.835325, 80.9457],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#1e69acff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 16.080111939908875,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_af0bb67a4ddc01cc493251c51a91afcd.bindTooltip(
+                `<div>
+                     <b>Lucknow, Uttar Pradesh</b> (North)<br>Households: <b>612.0k</b> (4 territories)<br>Active Customers: <b>1,814</b><br>Penetration: <b>0.30%</b><br>Search Demand: <b>87.2</b> | Competitors: <b>5.0</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5ee48e2f0314a91c8737617747d282a7 = L.circleMarker(
+                [30.90155, 75.856575],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#63a7d3ff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 15.157687818397632,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_5ee48e2f0314a91c8737617747d282a7.bindTooltip(
+                `<div>
+                     <b>Ludhiana, Punjab</b> (North)<br>Households: <b>543.8k</b> (4 territories)<br>Active Customers: <b>1,091</b><br>Penetration: <b>0.20%</b><br>Search Demand: <b>88.2</b> | Competitors: <b>4.8</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fdcfa08c9de0e47df83e8096826f2e56 = L.circleMarker(
+                [9.92735, 78.11385000000001],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#438dc4ff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 7.6578717670120335,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_fdcfa08c9de0e47df83e8096826f2e56.bindTooltip(
+                `<div>
+                     <b>Madurai, Tamil Nadu</b> (South)<br>Households: <b>138.8k</b> (2 territories)<br>Active Customers: <b>335</b><br>Penetration: <b>0.24%</b><br>Search Demand: <b>63.0</b> | Competitors: <b>2.0</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1de2732b35dc22a408a1349b834c683b = L.circleMarker(
+                [12.92815, 74.8475],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#4b94c8ff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 8.45999408983245,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_1de2732b35dc22a408a1349b834c683b.bindTooltip(
+                `<div>
+                     <b>Mangaluru, Karnataka</b> (South)<br>Households: <b>169.4k</b> (2 territories)<br>Active Customers: <b>391</b><br>Penetration: <b>0.23%</b><br>Search Demand: <b>94.0</b> | Competitors: <b>1.5</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b0e0d245c18555c7fc1c8c27f67b3d44 = L.circleMarker(
+                [29.0103, 77.7087],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#f7fbffff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 8.227059012794305,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_b0e0d245c18555c7fc1c8c27f67b3d44.bindTooltip(
+                `<div>
+                     <b>Meerut, Uttar Pradesh</b> (North)<br>Households: <b>160.2k</b> (2 territories)<br>Active Customers: <b>0</b><br>Penetration: <b>0.00%</b><br>Search Demand: <b>59.5</b> | Competitors: <b>3.5</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c3de1a7fae41e6f158584d26bac779ec = L.circleMarker(
+                [19.076083333333333, 72.89621666666666],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#1d68abff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 29.319971862196596,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_c3de1a7fae41e6f158584d26bac779ec.bindTooltip(
+                `<div>
+                     <b>Mumbai, Maharashtra</b> (West)<br>Households: <b>2,034.7k</b> (6 territories)<br>Active Customers: <b>6,074</b><br>Penetration: <b>0.30%</b><br>Search Demand: <b>86.0</b> | Competitors: <b>6.8</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5033b00a373a8e6e103e95982f43549e = L.circleMarker(
+                [12.327300000000001, 76.61285],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#1e69acff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 7.9846884723200064,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_5033b00a373a8e6e103e95982f43549e.bindTooltip(
+                `<div>
+                     <b>Mysuru, Karnataka</b> (South)<br>Households: <b>150.9k</b> (2 territories)<br>Active Customers: <b>447</b><br>Penetration: <b>0.30%</b><br>Search Demand: <b>86.5</b> | Competitors: <b>3.0</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_22acbf2bd93df36ee266c72f268d3f66 = L.circleMarker(
+                [21.1401, 79.1041],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#1d69acff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 16.375614492287,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_22acbf2bd93df36ee266c72f268d3f66.bindTooltip(
+                `<div>
+                     <b>Nagpur, Maharashtra</b> (West)<br>Households: <b>634.7k</b> (4 territories)<br>Active Customers: <b>1,885</b><br>Penetration: <b>0.30%</b><br>Search Demand: <b>86.2</b> | Competitors: <b>4.0</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1954a023c90f9bf87058b2fe49cc78a3 = L.circleMarker(
+                [19.975050000000003, 73.80799999999999],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#4c94c8ff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 7.396874339881678,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_1954a023c90f9bf87058b2fe49cc78a3.bindTooltip(
+                `<div>
+                     <b>Nashik, Maharashtra</b> (West)<br>Households: <b>129.5k</b> (2 territories)<br>Active Customers: <b>298</b><br>Penetration: <b>0.23%</b><br>Search Demand: <b>81.5</b> | Competitors: <b>2.5</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f2fc9c28f208d994e3b7bd259cb93682 = L.circleMarker(
+                [28.571275, 77.39372499999999],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#2070b4ff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 15.970699734200753,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_f2fc9c28f208d994e3b7bd259cb93682.bindTooltip(
+                `<div>
+                     <b>Noida, Uttar Pradesh</b> (North)<br>Households: <b>603.7k</b> (4 territories)<br>Active Customers: <b>1,732</b><br>Penetration: <b>0.29%</b><br>Search Demand: <b>70.5</b> | Competitors: <b>3.5</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6886646a386628cf709a45f2776836f2 = L.circleMarker(
+                [15.4482, 73.863],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#3a86c0ff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 4.605377291818772,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_6886646a386628cf709a45f2776836f2.bindTooltip(
+                `<div>
+                     <b>Panaji, Goa</b> (West)<br>Households: <b>50.2k</b> (1 territories)<br>Active Customers: <b>127</b><br>Penetration: <b>0.25%</b><br>Search Demand: <b>75.0</b> | Competitors: <b>0.0</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7bb7beeeeb0d26ba18fb6098ebd32eed = L.circleMarker(
+                [25.568575, 85.146675],
+                {
+  "stroke": true,
+  "color": "#d95f02",
+  "weight": 2.5,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#f7fbffff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 16.16266531237964,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_7bb7beeeeb0d26ba18fb6098ebd32eed.bindTooltip(
+                `<div>
+                     <b>Patna, Bihar</b> (East)<br>Households: <b>618.3k</b> (4 territories)<br>Active Customers: <b>0</b><br>Penetration: <b>0.00%</b><br>Search Demand: <b>85.8</b> | Competitors: <b>3.0</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c6260a4919307778e5dc5af0c1fe4508 = L.circleMarker(
+                [25.4512, 81.86815],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#f7fbffff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 6.723652281312591,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_c6260a4919307778e5dc5af0c1fe4508.bindTooltip(
+                `<div>
+                     <b>Prayagraj, Uttar Pradesh</b> (North)<br>Households: <b>107.0k</b> (2 territories)<br>Active Customers: <b>0</b><br>Penetration: <b>0.00%</b><br>Search Demand: <b>69.0</b> | Competitors: <b>3.0</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a172fa9614961ea2b16e8f575929e6ab = L.circleMarker(
+                [11.9019, 79.8547],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#f7fbffff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 4.272235948540296,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_a172fa9614961ea2b16e8f575929e6ab.bindTooltip(
+                `<div>
+                     <b>Puducherry, Puducherry</b> (South)<br>Households: <b>43.2k</b> (1 territories)<br>Active Customers: <b>0</b><br>Penetration: <b>0.00%</b><br>Search Demand: <b>62.0</b> | Competitors: <b>2.0</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c1732f3347225ea9d9e82b7275bb19b1 = L.circleMarker(
+                [18.507933333333334, 73.84045],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#0c3c78ff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 26.487799078066114,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_c1732f3347225ea9d9e82b7275bb19b1.bindTooltip(
+                `<div>
+                     <b>Pune, Maharashtra</b> (West)<br>Households: <b>1,660.6k</b> (6 territories)<br>Active Customers: <b>6,023</b><br>Penetration: <b>0.36%</b><br>Search Demand: <b>89.0</b> | Competitors: <b>5.7</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ebae9c80527d3d61a34152d7dbb6d2f0 = L.circleMarker(
+                [21.27025, 81.65935],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#0f4280ff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 7.580237463298891,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_ebae9c80527d3d61a34152d7dbb6d2f0.bindTooltip(
+                `<div>
+                     <b>Raipur, Chhattisgarh</b> (Central)<br>Households: <b>136.0k</b> (2 territories)<br>Active Customers: <b>480</b><br>Penetration: <b>0.35%</b><br>Search Demand: <b>85.5</b> | Competitors: <b>2.0</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2e5a1911eac9d21b9dd5a2478988c7af = L.circleMarker(
+                [22.3101, 70.75355],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#104583ff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 8.544471897080593,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_2e5a1911eac9d21b9dd5a2478988c7af.bindTooltip(
+                `<div>
+                     <b>Rajkot, Gujarat</b> (West)<br>Households: <b>172.8k</b> (2 territories)<br>Active Customers: <b>603</b><br>Penetration: <b>0.35%</b><br>Search Demand: <b>84.5</b> | Competitors: <b>1.0</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b94bf6548af84ddf6ac679bc268cf0dc = L.circleMarker(
+                [23.356650000000002, 85.29005000000001],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#2272b6ff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 9.658571322923489,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_b94bf6548af84ddf6ac679bc268cf0dc.bindTooltip(
+                `<div>
+                     <b>Ranchi, Jharkhand</b> (East)<br>Households: <b>220.8k</b> (2 territories)<br>Active Customers: <b>626</b><br>Penetration: <b>0.28%</b><br>Search Demand: <b>45.0</b> | Competitors: <b>3.5</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_67f691a01b6ee6b6105317e604ad9a5a = L.circleMarker(
+                [11.6765, 78.112],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#f7fbffff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 7.71284642657949,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_67f691a01b6ee6b6105317e604ad9a5a.bindTooltip(
+                `<div>
+                     <b>Salem, Tamil Nadu</b> (South)<br>Households: <b>140.8k</b> (2 territories)<br>Active Customers: <b>0</b><br>Penetration: <b>0.00%</b><br>Search Demand: <b>77.0</b> | Competitors: <b>4.0</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9b978856a2bbc0e60932366b91342019 = L.circleMarker(
+                [25.5463, 91.8542],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#f7fbffff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 4.493940364535337,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_9b978856a2bbc0e60932366b91342019.bindTooltip(
+                `<div>
+                     <b>Shillong, Meghalaya</b> (Northeast)<br>Households: <b>47.8k</b> (1 territories)<br>Active Customers: <b>0</b><br>Penetration: <b>0.00%</b><br>Search Demand: <b>49.0</b> | Competitors: <b>0.0</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a3a9ef8306480d7ceec7b2738c7c8efb = L.circleMarker(
+                [31.1246, 77.2268],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#f7fbffff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 4,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_a3a9ef8306480d7ceec7b2738c7c8efb.bindTooltip(
+                `<div>
+                     <b>Shimla, Himachal Pradesh</b> (North)<br>Households: <b>34.7k</b> (1 territories)<br>Active Customers: <b>0</b><br>Penetration: <b>0.00%</b><br>Search Demand: <b>67.0</b> | Competitors: <b>1.0</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_214458386d09911c15e9c58b10be932f = L.circleMarker(
+                [26.7861, 88.4425],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#f7fbffff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 8.950195528590424,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_214458386d09911c15e9c58b10be932f.bindTooltip(
+                `<div>
+                     <b>Siliguri, West Bengal</b> (East)<br>Households: <b>189.6k</b> (2 territories)<br>Active Customers: <b>0</b><br>Penetration: <b>0.00%</b><br>Search Demand: <b>77.5</b> | Competitors: <b>2.5</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c4ff4826b2b2f8c734cc602e58ceac60 = L.circleMarker(
+                [34.043549999999996, 74.8432],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#f7fbffff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 8.959631688858645,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_c4ff4826b2b2f8c734cc602e58ceac60.bindTooltip(
+                `<div>
+                     <b>Srinagar, Jammu and Kashmir</b> (North)<br>Households: <b>190.0k</b> (2 territories)<br>Active Customers: <b>0</b><br>Penetration: <b>0.00%</b><br>Search Demand: <b>77.0</b> | Competitors: <b>1.0</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a3c8eb1495d8ec8223f5b306d64766c3 = L.circleMarker(
+                [21.19945, 72.852975],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#08306cff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 15.848540942307594,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_a3c8eb1495d8ec8223f5b306d64766c3.bindTooltip(
+                `<div>
+                     <b>Surat, Gujarat</b> (West)<br>Households: <b>594.5k</b> (4 territories)<br>Active Customers: <b>2,253</b><br>Penetration: <b>0.38%</b><br>Search Demand: <b>85.2</b> | Competitors: <b>4.8</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_202b9346f17780bf80112421024e63aa = L.circleMarker(
+                [19.210525, 73.012225],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#145191ff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 16.464385806947067,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_202b9346f17780bf80112421024e63aa.bindTooltip(
+                `<div>
+                     <b>Thane, Maharashtra</b> (West)<br>Households: <b>641.6k</b> (4 territories)<br>Active Customers: <b>2,129</b><br>Penetration: <b>0.33%</b><br>Search Demand: <b>86.5</b> | Competitors: <b>3.0</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3b1a23d167df879cdc9e5d8bcb16fefd = L.circleMarker(
+                [8.5197, 76.92355],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#61a6d2ff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 6.885092591969987,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_3b1a23d167df879cdc9e5d8bcb16fefd.bindTooltip(
+                `<div>
+                     <b>Thiruvananthapuram, Kerala</b> (South)<br>Households: <b>112.2k</b> (2 territories)<br>Active Customers: <b>227</b><br>Penetration: <b>0.20%</b><br>Search Demand: <b>57.0</b> | Competitors: <b>4.0</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6a654cf255b7d1659c0ad0c7d1fee812 = L.circleMarker(
+                [10.54415, 76.1913],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#f7fbffff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 7.6108310978499585,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_6a654cf255b7d1659c0ad0c7d1fee812.bindTooltip(
+                `<div>
+                     <b>Thrissur, Kerala</b> (South)<br>Households: <b>137.1k</b> (2 territories)<br>Active Customers: <b>0</b><br>Penetration: <b>0.00%</b><br>Search Demand: <b>93.5</b> | Competitors: <b>3.5</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_858fca628c530f6c618df88a4ba1b519 = L.circleMarker(
+                [10.7636, 78.71395],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#f7fbffff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 9.414908390419951,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_858fca628c530f6c618df88a4ba1b519.bindTooltip(
+                `<div>
+                     <b>Tiruchirappalli, Tamil Nadu</b> (South)<br>Households: <b>209.8k</b> (2 territories)<br>Active Customers: <b>0</b><br>Penetration: <b>0.00%</b><br>Search Demand: <b>72.5</b> | Competitors: <b>3.5</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a763078ecd4f1691d1be5c0d835926d7 = L.circleMarker(
+                [13.6685, 79.4402],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#f7fbffff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 4.207463606497387,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_a763078ecd4f1691d1be5c0d835926d7.bindTooltip(
+                `<div>
+                     <b>Tirupati, Andhra Pradesh</b> (South)<br>Households: <b>41.9k</b> (1 territories)<br>Active Customers: <b>0</b><br>Penetration: <b>0.00%</b><br>Search Demand: <b>52.0</b> | Competitors: <b>3.0</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d5676846a3a1dda893839661fbc006aa = L.circleMarker(
+                [24.58305, 73.69465],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#f7fbffff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 7.942244644935083,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_d5676846a3a1dda893839661fbc006aa.bindTooltip(
+                `<div>
+                     <b>Udaipur, Rajasthan</b> (North)<br>Households: <b>149.3k</b> (2 territories)<br>Active Customers: <b>0</b><br>Penetration: <b>0.00%</b><br>Search Demand: <b>86.0</b> | Competitors: <b>2.0</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7e6dedf5433b28f75e78e7d229579d7e = L.circleMarker(
+                [22.311775, 73.166975],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#438dc5ff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 13.754835513374925,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_7e6dedf5433b28f75e78e7d229579d7e.bindTooltip(
+                `<div>
+                     <b>Vadodara, Gujarat</b> (West)<br>Households: <b>447.8k</b> (4 territories)<br>Active Customers: <b>1,078</b><br>Penetration: <b>0.24%</b><br>Search Demand: <b>91.2</b> | Competitors: <b>4.2</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5d7498c89d6d82ec6e4df85987ea9d35 = L.circleMarker(
+                [25.304949999999998, 83.00325],
+                {
+  "stroke": true,
+  "color": "#d95f02",
+  "weight": 2.5,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#f7fbffff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 9.148620114530935,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_5d7498c89d6d82ec6e4df85987ea9d35.bindTooltip(
+                `<div>
+                     <b>Varanasi, Uttar Pradesh</b> (North)<br>Households: <b>198.1k</b> (2 territories)<br>Active Customers: <b>0</b><br>Penetration: <b>0.00%</b><br>Search Demand: <b>86.0</b> | Competitors: <b>2.0</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6ed0f9e673a2021d009319f18b7effd3 = L.circleMarker(
+                [12.9699, 79.1878],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#f7fbffff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 4.498638682979553,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_6ed0f9e673a2021d009319f18b7effd3.bindTooltip(
+                `<div>
+                     <b>Vellore, Tamil Nadu</b> (South)<br>Households: <b>47.9k</b> (1 territories)<br>Active Customers: <b>0</b><br>Penetration: <b>0.00%</b><br>Search Demand: <b>100.0</b> | Competitors: <b>1.0</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8be3306d949800a40f272e1cc44b82d0 = L.circleMarker(
+                [16.4982, 80.6974],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#3380bdff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 6.748740623257054,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_8be3306d949800a40f272e1cc44b82d0.bindTooltip(
+                `<div>
+                     <b>Vijayawada, Andhra Pradesh</b> (South)<br>Households: <b>107.8k</b> (2 territories)<br>Active Customers: <b>282</b><br>Penetration: <b>0.26%</b><br>Search Demand: <b>59.0</b> | Competitors: <b>2.5</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_158e04366495164762179405c85c0ddd = L.circleMarker(
+                [17.701225, 83.205525],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#6aadd6ff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 14.713565169597748,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_158e04366495164762179405c85c0ddd.bindTooltip(
+                `<div>
+                     <b>Visakhapatnam, Andhra Pradesh</b> (South)<br>Households: <b>512.4k</b> (4 territories)<br>Active Customers: <b>982</b><br>Penetration: <b>0.19%</b><br>Search Demand: <b>83.0</b> | Competitors: <b>4.5</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b465470c866781d5ebd4c229e2df4385 = L.circleMarker(
+                [17.924500000000002, 79.6314],
+                {
+  "stroke": true,
+  "color": "#333333",
+  "weight": 0.8,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#f7fbffff",
+  "fillOpacity": 0.85,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 7.000714249274855,
+}
+            ).addTo(map_39e20ef1eedd5db664d383adfec64a80);
+        
+    
+            circle_marker_b465470c866781d5ebd4c229e2df4385.bindTooltip(
+                `<div>
+                     <b>Warangal, Telangana</b> (South)<br>Households: <b>116.0k</b> (2 territories)<br>Active Customers: <b>0</b><br>Penetration: <b>0.00%</b><br>Search Demand: <b>62.5</b> | Competitors: <b>3.0</b>
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+    var color_map_0ccc827d505906d8c751e0f7536869c5 = {};
+
+    
+    color_map_0ccc827d505906d8c751e0f7536869c5.color = d3.scale.threshold()
+              .domain([0.0, 0.0007615230460921844, 0.0015230460921843688, 0.002284569138276553, 0.0030460921843687375, 0.0038076152304609215, 0.004569138276553106, 0.005330661322645291, 0.006092184368737475, 0.006853707414829659, 0.007615230460921843, 0.008376753507014027, 0.009138276553106213, 0.009899799599198398, 0.010661322645290582, 0.011422845691382766, 0.01218436873747495, 0.012945891783567134, 0.013707414829659318, 0.014468937875751502, 0.015230460921843686, 0.01599198396793587, 0.016753507014028054, 0.01751503006012024, 0.018276553106212425, 0.01903807615230461, 0.019799599198396797, 0.02056112224448898, 0.021322645290581164, 0.022084168336673347, 0.022845691382765532, 0.023607214428857715, 0.0243687374749499, 0.025130260521042086, 0.025891783567134268, 0.026653306613226454, 0.027414829659318636, 0.028176352705410822, 0.028937875751503004, 0.02969939879759519, 0.030460921843687372, 0.031222444889779558, 0.03198396793587174, 0.03274549098196393, 0.03350701402805611, 0.0342685370741483, 0.03503006012024048, 0.035791583166332665, 0.03655310621242485, 0.037314629258517036, 0.03807615230460922, 0.0388376753507014, 0.03959919839679359, 0.04036072144288577, 0.04112224448897796, 0.041883767535070136, 0.04264529058116233, 0.04340681362725451, 0.04416833667334669, 0.04492985971943888, 0.045691382765531065, 0.046452905811623244, 0.04721442885771543, 0.047975951903807615, 0.0487374749498998, 0.04949899799599198, 0.05026052104208417, 0.05102204408817636, 0.051783567134268536, 0.05254509018036072, 0.05330661322645291, 0.05406813627254509, 0.05482965931863727, 0.055591182364729465, 0.056352705410821644, 0.05711422845691383, 0.05787575150300601, 0.0586372745490982, 0.05939879759519038, 0.060160320641282565, 0.060921843687374744, 0.061683366733466936, 0.062444889779559115, 0.0632064128256513, 0.06396793587174349, 0.06472945891783567, 0.06549098196392786, 0.06625250501002004, 0.06701402805611222, 0.06777555110220441, 0.0685370741482966, 0.06929859719438877, 0.07006012024048096, 0.07082164328657316, 0.07158316633266533, 0.07234468937875752, 0.0731062124248497, 0.07386773547094189, 0.07462925851703407, 0.07539078156312624, 0.07615230460921844, 0.07691382765531063, 0.0776753507014028, 0.07843687374749499, 0.07919839679358719, 0.07995991983967936, 0.08072144288577154, 0.08148296593186373, 0.08224448897795592, 0.0830060120240481, 0.08376753507014027, 0.08452905811623246, 0.08529058116232466, 0.08605210420841683, 0.08681362725450902, 0.08757515030060121, 0.08833667334669339, 0.08909819639278557, 0.08985971943887776, 0.09062124248496994, 0.09138276553106213, 0.09214428857715432, 0.09290581162324649, 0.09366733466933869, 0.09442885771543086, 0.09519038076152304, 0.09595190380761523, 0.09671342685370742, 0.0974749498997996, 0.09823647294589179, 0.09899799599198396, 0.09975951903807616, 0.10052104208416834, 0.10128256513026052, 0.10204408817635272, 0.10280561122244489, 0.10356713426853707, 0.10432865731462926, 0.10509018036072144, 0.10585170340681363, 0.10661322645290582, 0.10737474949899799, 0.10813627254509019, 0.10889779559118237, 0.10965931863727454, 0.11042084168336673, 0.11118236472945893, 0.1119438877755511, 0.11270541082164329, 0.11346693386773547, 0.11422845691382766, 0.11498997995991984, 0.11575150300601202, 0.11651302605210422, 0.1172745490981964, 0.11803607214428857, 0.11879759519038076, 0.11955911823647296, 0.12032064128256513, 0.12108216432865732, 0.12184368737474949, 0.12260521042084169, 0.12336673346693387, 0.12412825651302604, 0.12488977955911823, 0.12565130260521043, 0.1264128256513026, 0.1271743486973948, 0.12793587174348697, 0.12869739478957914, 0.12945891783567134, 0.13022044088176354, 0.13098196392785572, 0.1317434869739479, 0.1325050100200401, 0.13326653306613226, 0.13402805611222443, 0.13478957915831663, 0.13555110220440883, 0.136312625250501, 0.1370741482965932, 0.13783567134268537, 0.13859719438877754, 0.13935871743486974, 0.14012024048096192, 0.14088176352705412, 0.14164328657314632, 0.1424048096192385, 0.14316633266533066, 0.14392785571142286, 0.14468937875751503, 0.1454509018036072, 0.1462124248496994, 0.1469739478957916, 0.14773547094188377, 0.14849699398797594, 0.14925851703406814, 0.15002004008016032, 0.1507815631262525, 0.1515430861723447, 0.1523046092184369, 0.15306613226452906, 0.15382765531062126, 0.15458917835671343, 0.1553507014028056, 0.1561122244488978, 0.15687374749498997, 0.15763527054108215, 0.15839679358717437, 0.15915831663326654, 0.15991983967935872, 0.16068136272545092, 0.1614428857715431, 0.16220440881763526, 0.16296593186372746, 0.16372745490981966, 0.16448897795591183, 0.16525050100200403, 0.1660120240480962, 0.16677354709418837, 0.16753507014028055, 0.16829659318637274, 0.16905811623246492, 0.16981963927855712, 0.17058116232464932, 0.1713426853707415, 0.17210420841683366, 0.17286573146292586, 0.17362725450901803, 0.1743887775551102, 0.17515030060120243, 0.1759118236472946, 0.17667334669338677, 0.17743486973947897, 0.17819639278557114, 0.17895791583166332, 0.17971943887775552, 0.1804809619238477, 0.1812424849699399, 0.1820040080160321, 0.18276553106212426, 0.18352705410821643, 0.18428857715430863, 0.1850501002004008, 0.18581162324649297, 0.18657314629258515, 0.18733466933867737, 0.18809619238476954, 0.18885771543086172, 0.18961923847695392, 0.1903807615230461, 0.19114228456913826, 0.19190380761523046, 0.19266533066132266, 0.19342685370741483, 0.19418837675350703, 0.1949498997995992, 0.19571142284569137, 0.19647294589178357, 0.19723446893787575, 0.19799599198396792, 0.19875751503006014, 0.19951903807615232, 0.2002805611222445, 0.2010420841683367, 0.20180360721442886, 0.20256513026052103, 0.20332665330661323, 0.20408817635270543, 0.2048496993987976, 0.20561122244488977, 0.20637274549098197, 0.20713426853707415, 0.20789579158316632, 0.20865731462925852, 0.2094188376753507, 0.2101803607214429, 0.2109418837675351, 0.21170340681362726, 0.21246492985971943, 0.21322645290581163, 0.2139879759519038, 0.21474949899799597, 0.2155110220440882, 0.21627254509018037, 0.21703406813627255, 0.21779559118236475, 0.21855711422845692, 0.2193186372745491, 0.2200801603206413, 0.22084168336673346, 0.22160320641282566, 0.22236472945891786, 0.22312625250501003, 0.2238877755511022, 0.22464929859719437, 0.22541082164328657, 0.22617234468937875, 0.22693386773547095, 0.22769539078156315, 0.22845691382765532, 0.2292184368737475, 0.2299799599198397, 0.23074148296593186, 0.23150300601202403, 0.23226452905811623, 0.23302605210420843, 0.2337875751503006, 0.2345490981963928, 0.23531062124248497, 0.23607214428857715, 0.23683366733466935, 0.23759519038076152, 0.2383567134268537, 0.23911823647294592, 0.2398797595190381, 0.24064128256513026, 0.24140280561122246, 0.24216432865731463, 0.2429258517034068, 0.24368737474949898, 0.2444488977955912, 0.24521042084168337, 0.24597194388777555, 0.24673346693386775, 0.24749498997995992, 0.2482565130260521, 0.2490180360721443, 0.24977955911823646, 0.25054108216432863, 0.25130260521042086, 0.25206412825651303, 0.2528256513026052, 0.25358717434869743, 0.2543486973947896, 0.2551102204408818, 0.25587174348697395, 0.2566332665330661, 0.2573947895791583, 0.25815631262525046, 0.2589178356713427, 0.2596793587174349, 0.2604408817635271, 0.26120240480961926, 0.26196392785571143, 0.2627254509018036, 0.2634869739478958, 0.264248496993988, 0.2650100200400802, 0.26577154308617235, 0.2665330661322645, 0.2672945891783567, 0.26805611222444886, 0.2688176352705411, 0.26957915831663326, 0.2703406813627255, 0.27110220440881766, 0.27186372745490983, 0.272625250501002, 0.2733867735470942, 0.2741482965931864, 0.2749098196392786, 0.27567134268537075, 0.2764328657314629, 0.2771943887775551, 0.27795591182364726, 0.2787174348697395, 0.27947895791583166, 0.28024048096192383, 0.281002004008016, 0.28176352705410823, 0.2825250501002004, 0.28328657314629263, 0.2840480961923848, 0.284809619238477, 0.28557114228456915, 0.2863326653306613, 0.2870941883767535, 0.2878557114228457, 0.2886172344689379, 0.28937875751503006, 0.29014028056112223, 0.2909018036072144, 0.2916633266533066, 0.2924248496993988, 0.29318637274549103, 0.2939478957915832, 0.2947094188376754, 0.29547094188376755, 0.2962324649298597, 0.2969939879759519, 0.2977555110220441, 0.2985170340681363, 0.29927855711422846, 0.30004008016032063, 0.3008016032064128, 0.301563126252505, 0.3023246492985972, 0.3030861723446894, 0.30384769539078155, 0.3046092184368738, 0.30537074148296595, 0.3061322645290581, 0.30689378757515035, 0.3076553106212425, 0.3084168336673347, 0.30917835671342686, 0.30993987975951903, 0.3107014028056112, 0.31146292585170343, 0.3122244488977956, 0.3129859719438878, 0.31374749498997995, 0.3145090180360721, 0.3152705410821643, 0.3160320641282565, 0.31679358717434875, 0.3175551102204409, 0.3183166332665331, 0.31907815631262526, 0.31983967935871743, 0.3206012024048096, 0.32136272545090183, 0.322124248496994, 0.3228857715430862, 0.32364729458917835, 0.3244088176352705, 0.3251703406813627, 0.3259318637274549, 0.3266933867735471, 0.3274549098196393, 0.3282164328657315, 0.32897795591182366, 0.32973947895791583, 0.33050100200400806, 0.33126252505010023, 0.3320240480961924, 0.3327855711422846, 0.33354709418837675, 0.3343086172344689, 0.3350701402805611, 0.3358316633266533, 0.3365931863727455, 0.33735470941883766, 0.33811623246492983, 0.338877755511022, 0.33963927855711423, 0.34040080160320646, 0.34116232464929863, 0.3419238476953908, 0.342685370741483, 0.34344689378757515, 0.3442084168336673, 0.34496993987975955, 0.3457314629258517, 0.3464929859719439, 0.34725450901803606, 0.34801603206412823, 0.3487775551102204, 0.34953907815631263, 0.35030060120240486, 0.35106212424849703, 0.3518236472945892, 0.3525851703406814, 0.35334669338677355, 0.3541082164328657, 0.35486973947895795, 0.3556312625250501, 0.3563927855711423, 0.35715430861723446, 0.35791583166332663, 0.3586773547094188, 0.35943887775551103, 0.3602004008016032, 0.3609619238476954, 0.36172344689378755, 0.3624849699398798, 0.36324649298597195, 0.3640080160320642, 0.36476953907815635, 0.3655310621242485, 0.3662925851703407, 0.36705410821643286, 0.36781563126252503, 0.36857715430861726, 0.36933867735470943, 0.3701002004008016, 0.3708617234468938, 0.37162324649298595, 0.3723847695390781, 0.3731462925851703, 0.3739078156312626, 0.37466933867735475, 0.3754308617234469, 0.3761923847695391, 0.37695390781563126, 0.37771543086172343, 0.37847695390781566, 0.37923847695390783, 0.38])
+              .range(['#f7fbffff', '#f7fbffff', '#f7fbffff', '#f6fbffff', '#f6faffff', '#f5faffff', '#f5faffff', '#f5faffff', '#f4f9feff', '#f4f9feff', '#f4f9feff', '#f3f9feff', '#f3f8feff', '#f2f8feff', '#f2f8feff', '#f2f8feff', '#f1f7fdff', '#f1f7fdff', '#f0f7fdff', '#f0f7fdff', '#f0f6fdff', '#eff6fdff', '#eff6fdff', '#eef6fdff', '#eef5fcff', '#eef5fcff', '#edf5fcff', '#edf5fcff', '#ecf4fcff', '#ecf4fcff', '#ecf4fcff', '#ebf4fcff', '#ebf3fbff', '#eaf3fbff', '#eaf3fbff', '#eaf2fbff', '#e9f2fbff', '#e9f2fbff', '#e8f2fbff', '#e8f1faff', '#e8f1faff', '#e7f1faff', '#e7f1faff', '#e7f0faff', '#e6f0faff', '#e6f0faff', '#e5f0faff', '#e5eff9ff', '#e5eff9ff', '#e4eff9ff', '#e4eff9ff', '#e3eef9ff', '#e3eef9ff', '#e3eef9ff', '#e2eef9ff', '#e2edf8ff', '#e1edf8ff', '#e1edf8ff', '#e1edf8ff', '#e0ecf8ff', '#e0ecf8ff', '#dfecf8ff', '#dfecf8ff', '#dfebf7ff', '#deebf7ff', '#deebf7ff', '#ddeaf7ff', '#ddeaf7ff', '#ddeaf7ff', '#dceaf7ff', '#dce9f6ff', '#dbe9f6ff', '#dbe9f6ff', '#dbe9f6ff', '#dae8f6ff', '#dae8f6ff', '#d9e8f6ff', '#d9e8f6ff', '#d9e7f5ff', '#d8e7f5ff', '#d8e7f5ff', '#d8e7f5ff', '#d7e6f5ff', '#d7e6f5ff', '#d6e6f5ff', '#d6e6f5ff', '#d6e5f4ff', '#d5e5f4ff', '#d5e5f4ff', '#d4e5f4ff', '#d4e4f4ff', '#d4e4f4ff', '#d3e4f4ff', '#d3e4f4ff', '#d2e3f3ff', '#d2e3f3ff', '#d2e3f3ff', '#d1e3f3ff', '#d1e2f3ff', '#d0e2f3ff', '#d0e2f3ff', '#d0e1f2ff', '#cfe1f2ff', '#cfe1f2ff', '#cee1f2ff', '#cee0f2ff', '#cee0f2ff', '#cde0f2ff', '#cde0f2ff', '#ccdff1ff', '#ccdff1ff', '#ccdff1ff', '#cbdff1ff', '#cbdef1ff', '#cbdef1ff', '#cadef1ff', '#cadef1ff', '#c9ddf0ff', '#c9ddf0ff', '#c9ddf0ff', '#c8ddf0ff', '#c8dcf0ff', '#c7dcf0ff', '#c7dcf0ff', '#c7dcf0ff', '#c6dbefff', '#c5dbefff', '#c5dbefff', '#c4daefff', '#c3daefff', '#c2d9eeff', '#c2d9eeff', '#c1d9eeff', '#c0d8eeff', '#c0d8eeff', '#bfd8edff', '#bed7edff', '#bdd7edff', '#bdd7edff', '#bcd6edff', '#bbd6ecff', '#bad5ecff', '#bad5ecff', '#b9d5ecff', '#b8d4ecff', '#b7d4ebff', '#b7d4ebff', '#b6d3ebff', '#b5d3ebff', '#b5d3ebff', '#b4d2eaff', '#b3d2eaff', '#b2d1eaff', '#b2d1eaff', '#b1d1eaff', '#b0d0e9ff', '#afd0e9ff', '#afd0e9ff', '#aecfe9ff', '#adcfe9ff', '#accfe8ff', '#accee8ff', '#abcee8ff', '#aacee8ff', '#aacde8ff', '#a9cde7ff', '#a8cce7ff', '#a7cce7ff', '#a7cce7ff', '#a6cbe7ff', '#a5cbe6ff', '#a4cbe6ff', '#a4cae6ff', '#a3cae6ff', '#a2cae6ff', '#a1c9e5ff', '#a1c9e5ff', '#a0c8e5ff', '#9fc8e5ff', '#9fc8e5ff', '#9ec7e4ff', '#9dc7e4ff', '#9cc7e4ff', '#9cc6e4ff', '#9bc6e4ff', '#9ac6e3ff', '#99c5e3ff', '#99c5e3ff', '#98c4e3ff', '#97c4e3ff', '#96c4e2ff', '#96c3e2ff', '#95c3e2ff', '#94c3e2ff', '#94c2e2ff', '#93c2e1ff', '#92c2e1ff', '#91c1e1ff', '#91c1e1ff', '#90c0e0ff', '#8fc0e0ff', '#8ec0e0ff', '#8ebfe0ff', '#8dbfe0ff', '#8cbfdfff', '#8cbedfff', '#8bbedfff', '#8abedfff', '#89bddfff', '#89bddeff', '#88bcdeff', '#87bcdeff', '#86bcdeff', '#86bbdeff', '#85bbddff', '#84bbddff', '#83baddff', '#83baddff', '#82baddff', '#81b9dcff', '#81b9dcff', '#80b9dcff', '#7fb8dcff', '#7eb8dcff', '#7eb7dbff', '#7db7dbff', '#7cb7dbff', '#7bb6dbff', '#7bb6dbff', '#7ab6daff', '#79b5daff', '#78b5daff', '#78b5daff', '#77b4daff', '#76b4d9ff', '#76b3d9ff', '#75b3d9ff', '#74b3d9ff', '#73b2d9ff', '#73b2d8ff', '#72b2d8ff', '#71b1d8ff', '#70b1d8ff', '#70b1d8ff', '#6fb0d7ff', '#6eb0d7ff', '#6dafd7ff', '#6dafd7ff', '#6cafd7ff', '#6baed6ff', '#6baed6ff', '#6aadd6ff', '#69add6ff', '#69acd5ff', '#68acd5ff', '#68abd5ff', '#67abd5ff', '#66abd4ff', '#66aad4ff', '#65aad4ff', '#65a9d4ff', '#64a9d3ff', '#63a8d3ff', '#63a8d3ff', '#62a7d2ff', '#62a7d2ff', '#61a6d2ff', '#60a6d2ff', '#60a5d1ff', '#5fa5d1ff', '#5fa4d1ff', '#5ea4d1ff', '#5ea3d0ff', '#5da3d0ff', '#5ca2d0ff', '#5ca2d0ff', '#5ba1cfff', '#5ba1cfff', '#5aa0cfff', '#59a0cfff', '#599fceff', '#589fceff', '#589eceff', '#579ecdff', '#569dcdff', '#569dcdff', '#559ccdff', '#559cccff', '#549bccff', '#539bccff', '#539accff', '#529acbff', '#5299cbff', '#5199cbff', '#5098cbff', '#5098caff', '#4f97caff', '#4f97caff', '#4e96c9ff', '#4d96c9ff', '#4d95c9ff', '#4c95c9ff', '#4c94c8ff', '#4b94c8ff', '#4a93c8ff', '#4a93c8ff', '#4992c7ff', '#4992c7ff', '#4891c7ff', '#4791c7ff', '#4790c6ff', '#4690c6ff', '#4690c6ff', '#458fc5ff', '#458fc5ff', '#448ec5ff', '#438ec5ff', '#438dc4ff', '#428dc4ff', '#428cc4ff', '#418cc4ff', '#408bc3ff', '#408bc3ff', '#3f8ac3ff', '#3f8ac3ff', '#3e89c2ff', '#3d89c2ff', '#3d88c2ff', '#3c88c1ff', '#3c87c1ff', '#3b87c1ff', '#3a86c1ff', '#3a86c0ff', '#3985c0ff', '#3985c0ff', '#3884c0ff', '#3784bfff', '#3783bfff', '#3683bfff', '#3682bfff', '#3582beff', '#3481beff', '#3481beff', '#3380beff', '#3380bdff', '#327fbdff', '#317fbdff', '#317ebcff', '#307ebcff', '#307dbcff', '#2f7dbcff', '#2e7cbbff', '#2e7cbbff', '#2d7bbbff', '#2d7bbbff', '#2c7abaff', '#2b7abaff', '#2b79baff', '#2a79baff', '#2a78b9ff', '#2978b9ff', '#2977b9ff', '#2877b8ff', '#2776b8ff', '#2776b8ff', '#2675b8ff', '#2675b7ff', '#2575b7ff', '#2474b7ff', '#2474b7ff', '#2373b6ff', '#2373b6ff', '#2272b6ff', '#2172b6ff', '#2171b5ff', '#2071b5ff', '#2070b4ff', '#2070b4ff', '#206fb3ff', '#206eb2ff', '#1f6eb2ff', '#1f6db1ff', '#1f6db1ff', '#1f6cb0ff', '#1f6cafff', '#1e6bafff', '#1e6baeff', '#1e6aaeff', '#1e6aadff', '#1e69acff', '#1d69acff', '#1d68abff', '#1d68abff', '#1d67aaff', '#1d67a9ff', '#1c66a9ff', '#1c66a8ff', '#1c65a8ff', '#1c65a7ff', '#1c64a6ff', '#1b63a6ff', '#1b63a5ff', '#1b62a5ff', '#1b62a4ff', '#1b61a3ff', '#1a61a3ff', '#1a60a2ff', '#1a60a2ff', '#1a5fa1ff', '#1a5fa1ff', '#195ea0ff', '#195e9fff', '#195d9fff', '#195d9eff', '#195c9eff', '#185c9dff', '#185b9cff', '#185b9cff', '#185a9bff', '#185a9bff', '#17599aff', '#175899ff', '#175899ff', '#175798ff', '#175798ff', '#165697ff', '#165696ff', '#165596ff', '#165595ff', '#165495ff', '#155494ff', '#155393ff', '#155393ff', '#155292ff', '#155292ff', '#145191ff', '#145190ff', '#145090ff', '#14508fff', '#144f8fff', '#134f8eff', '#134e8dff', '#134e8dff', '#134d8cff', '#134c8cff', '#124c8bff', '#124b8aff', '#124b8aff', '#124a89ff', '#124a89ff', '#114988ff', '#114988ff', '#114887ff', '#114886ff', '#114786ff', '#104785ff', '#104685ff', '#104684ff', '#104583ff', '#104583ff', '#0f4482ff', '#0f4482ff', '#0f4381ff', '#0f4380ff', '#0f4280ff', '#0e417fff', '#0e417fff', '#0e407eff', '#0e407dff', '#0e3f7dff', '#0d3f7cff', '#0d3e7cff', '#0d3e7bff', '#0d3d7aff', '#0d3d7aff', '#0c3c79ff', '#0c3c79ff', '#0c3b78ff', '#0c3b77ff', '#0c3a77ff', '#0b3a76ff', '#0b3976ff', '#0b3975ff', '#0b3874ff', '#0b3874ff', '#0a3773ff', '#0a3673ff', '#0a3672ff', '#0a3571ff', '#0a3571ff', '#093470ff', '#093470ff', '#09336fff', '#09336eff', '#09326eff', '#08326dff', '#08316dff', '#08316cff', '#08306cff', '#08306bff']);
+    
+
+    color_map_0ccc827d505906d8c751e0f7536869c5.x = d3.scale.linear()
+              .domain([0.0, 0.38])
+              .range([0, 450 - 50]);
+
+    color_map_0ccc827d505906d8c751e0f7536869c5.legend = L.control({position: 'topright'});
+    color_map_0ccc827d505906d8c751e0f7536869c5.legend.onAdd = function (map) {var div = L.DomUtil.create('div', 'legend'); return div};
+    color_map_0ccc827d505906d8c751e0f7536869c5.legend.addTo(map_39e20ef1eedd5db664d383adfec64a80);
+
+    color_map_0ccc827d505906d8c751e0f7536869c5.xAxis = d3.svg.axis()
+        .scale(color_map_0ccc827d505906d8c751e0f7536869c5.x)
+        .orient("top")
+        .tickSize(1)
+        .tickValues([0.0, 0.095, 0.19, 0.28500000000000003, 0.38]);
+
+    color_map_0ccc827d505906d8c751e0f7536869c5.svg = d3.select(".legend.leaflet-control").append("svg")
+        .attr("id", 'legend')
+        .attr("width", 450)
+        .attr("height", 40);
+
+    color_map_0ccc827d505906d8c751e0f7536869c5.g = color_map_0ccc827d505906d8c751e0f7536869c5.svg.append("g")
+        .attr("class", "key")
+        .attr("fill", "black")
+        .attr("transform", "translate(25,16)");
+
+    color_map_0ccc827d505906d8c751e0f7536869c5.g.selectAll("rect")
+        .data(color_map_0ccc827d505906d8c751e0f7536869c5.color.range().map(function(d, i) {
+          return {
+            x0: i ? color_map_0ccc827d505906d8c751e0f7536869c5.x(color_map_0ccc827d505906d8c751e0f7536869c5.color.domain()[i - 1]) : color_map_0ccc827d505906d8c751e0f7536869c5.x.range()[0],
+            x1: i < color_map_0ccc827d505906d8c751e0f7536869c5.color.domain().length ? color_map_0ccc827d505906d8c751e0f7536869c5.x(color_map_0ccc827d505906d8c751e0f7536869c5.color.domain()[i]) : color_map_0ccc827d505906d8c751e0f7536869c5.x.range()[1],
+            z: d
+          };
+        }))
+      .enter().append("rect")
+        .attr("height", 40 - 30)
+        .attr("x", function(d) { return d.x0; })
+        .attr("width", function(d) { return d.x1 - d.x0; })
+        .style("fill", function(d) { return d.z; });
+
+    color_map_0ccc827d505906d8c751e0f7536869c5.g.call(color_map_0ccc827d505906d8c751e0f7536869c5.xAxis).append("text")
+        .attr("class", "caption")
+        .attr("y", 21)
+        .attr("fill", "black")
+        .text("Broadband Penetration Rate (% of Households)");
+</script>
+</html>
